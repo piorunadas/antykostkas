@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
@@ -20,6 +21,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class HotbarSaver implements ClientModInitializer {
+    private static final KeyBinding.Category CATEGORY =
+            KeyBinding.Category.create(Identifier.of("hotbar-saver", "main"));
     private final Path file = FabricLoader.getInstance().getConfigDir().resolve("hotbar-saver.txt");
 
     @Override
@@ -34,7 +37,7 @@ public class HotbarSaver implements ClientModInitializer {
 
     private static KeyBinding key(String name, int code) {
         return KeyBindingHelper.registerKeyBinding(
-                new KeyBinding(name, InputUtil.Type.KEYSYM, code, "Hotbar Saver"));
+                new KeyBinding(name, InputUtil.Type.KEYSYM, code, CATEGORY));
     }
 
     /** rodzaj przedmiotu + nazwa, np. rozne mikstury maja rozne nazwy */
